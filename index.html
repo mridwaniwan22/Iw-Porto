@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moh Ridwan — Portfolio</title>
+
+  <!-- Google Fonts fallback when /fonts/ local files are not yet added -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400&family=Pixelify+Sans:wght@400;500;700&family=Silkscreen:wght@400;700&family=Unbounded:wght@700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fixed Transparent Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__brand">
+      <a href="#home" class="site-header__logo">Moh Ridwan</a>
+      <p class="site-header__tagline">A designer who makes</p>
+    </div>
+
+    <button
+      type="button"
+      class="site-header__toggle"
+      id="navToggle"
+      aria-expanded="false"
+      aria-controls="siteNav"
+      aria-label="Toggle navigation menu"
+    >
+      Menu
+    </button>
+
+    <nav class="site-header__nav" id="siteNav" aria-label="Primary navigation">
+      <a href="#home" class="nav-pill is-active" data-nav="home">Home</a>
+      <a href="#works" class="nav-pill" data-nav="works">Works</a>
+      <a href="#about" class="nav-pill" data-nav="about">About</a>
+    </nav>
+  </header>
+
+  <main id="portfolioMain">
+    <!-- =================================================================== -->
+    <!-- SECTION 1: HOME (#home)                                             -->
+    <!-- =================================================================== -->
+    <section id="home" class="portfolio-section portfolio-section--home" aria-labelledby="heroTitle">
+      <div class="artboard artboard--home">
+        <div class="home-copy">
+          <h1 id="heroTitle" class="hero-title">PORTFOLIO</h1>
+          <p id="heroSubline" class="hero-subline"></p>
+        </div>
+
+        <div class="artboard-stage">
+          <div class="art-item home-cassette-player">
+            <img src="Assets/Hero/cassette_player.svg" alt="" width="210" height="243" />
+          </div>
+
+          <div class="art-item home-cassette-tape">
+            <img src="Assets/Hero/cassette_tape.svg" alt="" width="205" height="178" />
+          </div>
+
+          <div class="art-item home-gba" id="gbaContainer">
+            <div class="gba-stage">
+              <img src="Assets/Hero/GBA.svg" alt="" width="348" height="431" id="gbaImage" />
+              <div class="gba-screen-surface" id="gbaScreenSurface" aria-hidden="true">
+                <span class="gba-hello-text" id="gbaHelloText">Hello!</span>
+                <canvas class="gba-cat-peek" id="gbaCatPeek" width="145" height="134"></canvas>
+                <canvas class="gba-cat-walk" id="gbaCatWalk" width="160" height="143"></canvas>
+              </div>
+              <div class="gba-screen-overlay" id="gbaScreenOverlay" aria-hidden="true"></div>
+              <svg
+                class="gba-screen-debug"
+                id="gbaDebugSvg"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <polygon points="49.69,14.31 82.68,32.17 82.60,57.49 49.61,39.64" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="art-item home-paper-sheets">
+            <img src="Assets/Hero/paper_sheets.svg" alt="" width="430" height="525" />
+          </div>
+
+          <div class="art-item home-polaroid-stack">
+            <img src="Assets/Hero/polaroid_stack.svg" alt="" width="448" height="277" />
+          </div>
+
+          <div class="cat-anchor cat-anchor--home" data-cat-anchor="home" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: SELECTED WORKS (#works)                                  -->
+    <!-- =================================================================== -->
+    <section id="works" class="portfolio-section portfolio-section--works" aria-labelledby="worksHeading">
+      <div class="artboard artboard--works">
+        <div class="works-copy">
+          <h2 id="worksHeading" class="section-heading">Selected works</h2>
+          <p id="worksSubcopy" class="section-subcopy"></p>
+        </div>
+
+        <div class="artboard-stage">
+          <div class="art-item works-other-books">
+            <img
+              src="Assets/Books/otherbooks.svg"
+              alt=""
+              width="186"
+              height="434"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="books-stack" id="booksStack">
+            <img
+              src="Assets/Books/book_floor_shadow.svg"
+              alt=""
+              width="445"
+              height="314"
+              loading="lazy"
+              class="books-floor-shadow"
+            />
+            <!-- Books rendered dynamically by initWorks() in main.js -->
+          </div>
+
+          <div class="cat-anchor cat-anchor--works" data-cat-anchor="works" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: WORKS EXPERIENCE (#experience)                           -->
+    <!-- =================================================================== -->
+    <section
+      id="experience"
+      class="portfolio-section portfolio-section--experience"
+      aria-labelledby="experienceHeading"
+    >
+      <div class="artboard artboard--experience">
+        <div class="experience-copy">
+          <h2 id="experienceHeading" class="section-heading">Works Experience</h2>
+          <p id="experienceSubcopy" class="section-subcopy"></p>
+        </div>
+
+        <div class="artboard-stage">
+          <div class="calendar-stage" id="calendarStage">
+            <img
+              src="Assets/Calendar/calendar_base.svg"
+              alt=""
+              width="478"
+              height="531"
+              loading="lazy"
+              class="calendar-base"
+            />
+            <div class="calendar-sheets" id="calendarSheets">
+              <!-- Sheets rendered dynamically by initExperience() in main.js -->
+            </div>
+            <img
+              src="Assets/Calendar/calendar_rings.svg"
+              alt=""
+              width="327"
+              height="205"
+              loading="lazy"
+              class="calendar-rings"
+              id="calendarRings"
+            />
+            <button
+              type="button"
+              class="calendar-fold-btn calendar-fold-btn--next"
+              id="calendarFoldNext"
+              aria-label="Turn the page"
+            ></button>
+            <button
+              type="button"
+              class="calendar-fold-btn calendar-fold-btn--prev"
+              id="calendarFoldPrev"
+              aria-label="Previous page"
+              hidden
+            ></button>
+          </div>
+
+          <div class="art-item experience-loose-papers">
+            <img
+              src="Assets/Calendar/loose_papers.svg"
+              alt=""
+              width="288"
+              height="182"
+              loading="lazy"
+            />
+          </div>
+
+          <div
+            class="cat-anchor cat-anchor--experience"
+            data-cat-anchor="experience"
+            aria-hidden="true"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: ABOUT (#about)                                           -->
+    <!-- =================================================================== -->
+    <section id="about" class="portfolio-section portfolio-section--about" aria-labelledby="aboutHeading">
+      <div class="about-placeholder">
+        <h2 id="aboutHeading" class="section-heading">About (coming soon)</h2>
+      </div>
+      <div class="cat-anchor cat-anchor--about" data-cat-anchor="about" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <!-- Global Cat Layer (never blocks clicks) -->
+  <div class="cat-layer" id="catLayer">
+    <div class="cat-jump-shadow" id="catJumpShadow" aria-hidden="true"></div>
+    <div class="cat-actor" id="catActor" aria-hidden="true">
+      <canvas class="cat-sprite" id="catCanvas" width="128" height="128"></canvas>
+    </div>
+
+    <!-- Speech Bubble (3-slice vector SVG from Assets/Cat/bubble.svg so height fits 1-6 lines without squishing) -->
+    <div class="cat-bubble" id="catBubble" role="status" aria-live="polite">
+      <div class="cat-bubble__chrome" aria-hidden="true">
+        <svg class="cat-bubble__top" viewBox="0 0 285 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3.31512 10.5867L2.09766 50H282.56V12.5719L273.296 1.98438L11.9175 3.30781L3.31512 10.5867Z" fill="#FFFEFA"/>
+          <path d="M3.9707 50H0V10.4844H3.9707V50ZM284.539 50H280.568V10.4844H284.539V50ZM6.97559 10.4619H3.48828V6.97461H6.97559V10.4619ZM281.046 10.4619H277.559V6.97461H281.046V10.4619ZM10.4639 6.97363H6.97656V3.48633H10.4639V6.97363ZM274.074 3.48633H277.56V6.97363H274.072V3.4873H10.4648V0H274.074V3.48633Z" fill="black"/>
+          <path d="M6.62305 50H3.97656V12.0049H6.62305V50ZM280.574 50H277.928V10.6807H280.574V50ZM277.646 10.46H274.244V6.97266H277.646V10.46ZM10.293 10.459H6.8916V6.97168H10.293V10.459ZM274.245 6.97168H271.284V6.97266H10.2939V3.48535H270.844V3.48438H274.245V6.97168Z" fill="#FCFCFE"/>
+          <path d="M23.6667 45.3333H20V27H23.6667V30.6667H27.3333V34.3333H31V38H27.3333V41.6667H23.6667V45.3333Z" fill="#1E61FD"/>
+        </svg>
+        <svg class="cat-bubble__mid" viewBox="0 100 285 40" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="100" width="280.5" height="40" fill="#FFFEFA"/>
+          <rect x="0" y="100" width="3.97" height="40" fill="black"/>
+          <rect x="280.57" y="100" width="3.97" height="40" fill="black"/>
+          <rect x="3.98" y="100" width="2.65" height="40" fill="#FCFCFE"/>
+          <rect x="277.93" y="100" width="2.65" height="40" fill="#FCFCFE"/>
+        </svg>
+        <svg class="cat-bubble__bot" viewBox="0 210 285 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2.79216 210L1.74609 242.711H2.79216L4.18692 244.106L12.2068 251.777L273.027 251.429L277.909 246.547L278.955 246.198L282.093 242.014L282.442 210H2.79216Z" fill="#DFDFDF"/>
+          <path d="M2.2 210L2.09766 233.882H3.14243L6.63063 233.994L14.3018 242.014H270.24L278.26 233.646H279.655L282.096 233.256L282.3 210H2.2Z" fill="#FFFEFA"/>
+          <path d="M226.651 271.304H223.165V267.816H226.651V271.304ZM223.166 253.87H223.165V267.816H219.678V253.87H10.4648V250.383H223.166V253.87ZM230.139 267.816H226.651V264.33H230.139V267.816ZM233.625 264.33H230.139V260.843H233.625V264.33ZM237.112 260.843H233.625V257.356H237.112V260.843ZM240.6 257.356H237.112V253.869H240.6V257.356ZM281.046 246.897H277.56V250.384H274.073V253.87H240.6V250.383H274.072V246.896H277.559V243.41H281.046V246.897ZM10.4639 250.384H6.97656V246.896H10.4639V250.384ZM6.97559 246.897H3.48828V243.41H6.97559V246.897ZM3.9707 243.409H0V210H3.9707V243.409ZM284.539 243.409H280.568V210H284.539V243.409Z" fill="black"/>
+          <path d="M270.844 244.803H13.6953V241.315H270.844V244.803ZM10.2939 237.829H13.6943V241.316H10.293V237.83H6.89258V234.343H10.2939V237.829ZM277.646 237.83H274.245V241.316H270.844V237.829H274.244V234.343H277.646V237.83ZM6.62305 234.343H3.97656V210H6.62305V234.343ZM280.574 234.342H277.928V210H280.574V234.342Z" fill="#FCFCFE"/>
+          <g id="bubbleSvgArrows">
+            <path id="bubbleSvgNext" d="M253.667 232.333H250V214H253.667V217.667H257.333V221.333H261V225H257.333V228.667H253.667V232.333Z" fill="black"/>
+            <path id="bubbleSvgPrev" d="M228.333 213.999H232V232.332H228.333V228.665H224.667V224.999H221V221.332H224.667V217.665H228.333V213.999Z" fill="black"/>
+          </g>
+        </svg>
+      </div>
+      <div class="cat-bubble__content">
+        <p class="cat-bubble__text" id="catBubbleText"></p>
+      </div>
+      <div class="cat-bubble__pager" id="catBubblePager" hidden>
+        <button type="button" class="cat-bubble__arrow" id="bubblePrevBtn" aria-label="Previous message"></button>
+        <button type="button" class="cat-bubble__arrow" id="bubbleNextBtn" aria-label="Next message"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen 3D Book Reader Modal -->
+  <div
+    class="book-modal"
+    id="bookModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bookModalTitle"
+    hidden
+  >
+    <h2 id="bookModalTitle" class="sr-only">Case Study Reader</h2>
+    <button
+      type="button"
+      class="book-modal__close"
+      id="bookModalClose"
+      aria-label="Close book"
+    >
+      ✕
+    </button>
+
+    <div class="book-3d-stage" id="book3dStage">
+      <div class="book-3d__back"></div>
+      <div class="book-3d__peek-pages" aria-hidden="true">
+        <span class="book-3d__peek book-3d__peek--3"></span>
+        <span class="book-3d__peek book-3d__peek--2"></span>
+        <span class="book-3d__peek book-3d__peek--1"></span>
+      </div>
+      <div class="book-3d__block"></div>
+      <div class="book-3d__spread-right" id="bookRightPage"></div>
+      <div class="book-3d__turn-leaf" id="bookTurnLeaf">
+        <div class="book-3d__turn-front" id="bookTurnFront"></div>
+        <div class="book-3d__turn-back" id="bookTurnBack"></div>
+      </div>
+      <div class="book-3d__intro-leaf" id="bookIntroLeaf" aria-hidden="true">
+        <div class="book-3d__turn-front"></div>
+        <div class="book-3d__turn-back"></div>
+      </div>
+      <div class="book-3d__cover" id="bookCover">
+        <div class="book-3d__cover-front" id="bookCoverFront"></div>
+        <div class="book-3d__cover-inside" id="bookCoverInside"></div>
+      </div>
+      <div class="book-3d__spine-crease" aria-hidden="true"></div>
+      <div class="book-cat-actor" id="bookCatActor" aria-hidden="true">
+        <canvas id="bookCatCanvas" class="cat-sprite"></canvas>
+      </div>
+    </div>
+
+    <div class="book-modal__controls">
+      <button type="button" class="book-modal__nav-btn" id="bookPrevPage" aria-label="Previous page">◀</button>
+      <span class="book-modal__counter" id="bookPageCounter">1 / 6</span>
+      <button type="button" class="book-modal__nav-btn" id="bookNextPage" aria-label="Next page">▶</button>
+    </div>
+  </div>
+
+  <script defer src="config.js"></script>
+  <script defer src="main.js"></script>
+</body>
+</html>
